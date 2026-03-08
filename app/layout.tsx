@@ -1,7 +1,11 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Inter } from "next/font/google";
+
+import CursorBackground from "../components/CursorBackground";
+import LoadingDots from "../components/LoadingDots";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -46,8 +50,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#0b0f19] text-white antialiased">
-        {children}
+      <body className={`${inter.className} bg-[#0b0f19] text-white antialiased`}>
+        <CursorBackground />
+        {/* Loading animation overlay (example, can be conditionally rendered) */}
+        <div id="global-loading" style={{ position: "fixed", top: 24, right: 32, zIndex: 10000 }}>
+          <LoadingDots color="#3b82f6" size={14} />
+        </div>
+        <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
       </body>
     </html>
   );

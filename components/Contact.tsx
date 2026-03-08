@@ -1,5 +1,7 @@
 "use client";
 
+
+import { motion } from "framer-motion";
 import AnimateSection from "./AnimateSection";
 
 export default function Contact() {
@@ -9,40 +11,42 @@ export default function Contact() {
         id="contact"
         className="max-w-5xl mx-auto px-6 py-28 text-center"
       >
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">
-          Get in Touch
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-6 tracking-tight">
+          <span className="text-white">Get in Touch</span>
         </h2>
 
-        <p className="text-gray-400 text-lg mb-10">
-          I’m open to Machine Learning Engineer roles, internships,
-          and collaborations in applied AI and audio intelligence.
+        <p className="text-gray-300 text-lg mb-10">
+          I’m open to <span className="text-blue-400 font-medium">ML/AI Engineer</span>, <span className="text-blue-400 font-medium">Data Analyst</span>, and <span className="text-blue-400 font-medium">Data Scientist</span> roles, internships, and collaborations in applied AI, data science, and analytics.
         </p>
 
         <div className="flex justify-center gap-6 flex-wrap">
-          <a
+          <motion.a
             href="mailto:sujithkumar0109@gmail.com"
-            className="bg-white text-black px-8 py-3 rounded-md font-semibold hover:scale-105 transition"
+            whileHover={{ scale: 1.08, backgroundColor: "#fff", color: "#000" }}
+            className="bg-white text-black px-8 py-3 rounded-md font-semibold shadow-md hover:scale-105 transition-all duration-200"
           >
             Email Me
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
             href="https://www.linkedin.com/in/thangella-sujith-kumar/"
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/30 px-8 py-3 rounded-md hover:border-white transition"
+            whileHover={{ scale: 1.08, borderColor: "#fff" }}
+            className="border border-white/30 px-8 py-3 rounded-md font-semibold text-white hover:border-white transition-all duration-200"
           >
             LinkedIn
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
             href="https://github.com/SujithKumar01"
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/30 px-8 py-3 rounded-md hover:border-white transition"
+            whileHover={{ scale: 1.08, borderColor: "#fff" }}
+            className="border border-white/30 px-8 py-3 rounded-md font-semibold text-white hover:border-white transition-all duration-200"
           >
             GitHub
-          </a>
+          </motion.a>
         </div>
       </section>
     </AnimateSection>

@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Sujith Kumar — Portfolio
 
-First, run the development server:
+Welcome to my portfolio. I am a Machine Learning Engineer focused on Audio AI, data-driven systems, and real-world ML applications.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Featured Projects
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **VIGOR – Voice Identification System**  
+	A production-grade audio intelligence system designed to identify who spoke when in large-scale call recordings.  
+	_Python, Speaker Diarization, GANs, DTLN, Vector Embeddings, MongoDB, Docker_
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Other Projects**  
+	See the [Projects section](./components/Projects.tsx) for more.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Key Services
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Machine Learning & AI
+- Data & Backend
+- Systems & Tools
+- UX/UI
+- Branding
+- Development
+- 3D & Motion
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Exhibitions & Achievements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Humanity** — December 2023
+- **NFT Paris** — February 2024
+- **Femme Futura** — April 2024
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## About
+
+I have a strong foundation in Machine Learning, Deep Learning, Audio ML, and real-world ML applications. My work focuses on building scalable ML pipelines for speaker identification, noise reduction, and audio intelligence.
+
+---
+
+## Contact
+
+- Email: [sujithkumar0109@gmail.com](mailto:sujithkumar0109@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/thangella-sujith-kumar/)
+- [GitHub](https://github.com/SujithKumar01)
+
+---
+
+© 2026 Sujith Kumar. All rights reserved.

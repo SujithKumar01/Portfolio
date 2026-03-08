@@ -6,34 +6,36 @@ import AnimateSection from "./AnimateSection";
 export default function Education() {
   const education = [
     {
-      degree: "Master's in Data Science",
-      institute: "University of Europe for Applied Sciences",
-      period: "Sep 2025 – Aug 2027 (Expected)",
-      location: "Potsdam, Germany",
+      degree: "B.Tech in Electronics & Communication Engineering",
+      institute: "UCE Narasaraopet, JNTUK",
+      period: "2018 – 2022",
+      location: "India",
       highlight: true,
+      extra: [
+        "IEEE Member",
+        "Organiser of College Technical Fest",
+        "NSS Volunteer",
+      ],
     },
     {
-      degree: "Data Analytics and Machine Learning",
+      degree: "PG Certificate — Data Analytics & Machine Learning",
       institute: "Imarticus Learning",
       period: "Nov 2022 – Aug 2023",
       location: "Hyderabad, India",
-    },
-    {
-      degree: "Bachelor of Technology in Electronics & Communication Engineering",
-      institute: "University College of Engineering Narasaraopet, JNTUK",
-      period: "2018 – 2022",
-      location: "Narasaraopet, India",
+      extra: [
+        "Top 10 finish in Imarticus Learning Hackathon (2023)",
+      ],
     },
   ];
 
   return (
     <AnimateSection>
-      <section id="education" className="max-w-5xl mx-auto px-6 py-28">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-white">
+      <section id="education" className="max-w-6xl mx-auto px-6 py-28">
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-12 text-white tracking-tight">
           Education
         </h2>
 
-        <div className="space-y-8">
+        <div className="grid md:grid-cols-2 gap-12">
           {education.map((edu, i) => (
             <motion.div
               key={i}
@@ -41,15 +43,10 @@ export default function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              whileHover={{ scale: 1.03 }}
-              className={`border rounded-2xl p-6 bg-black/40 transition
-                ${
-                  edu.highlight
-                    ? "border-blue-500/50"
-                    : "border-white/10 hover:border-blue-500/40"
-                }`}
+              whileHover={{ scale: 1.03, boxShadow: "0 4px 24px #3b82f655" }}
+              className={`border border-white/10 rounded-2xl p-8 bg-gradient-to-br from-gray-900/80 to-black/80 hover:border-blue-500/60 transition-all duration-200 shadow-lg`}
             >
-              <h3 className="text-xl font-semibold text-blue-500 mb-1">
+              <h3 className="text-xl font-bold text-blue-500 mb-1">
                 {edu.degree}
               </h3>
 
@@ -64,6 +61,13 @@ export default function Education() {
               <p className="text-gray-400 text-sm mt-1">
                 {edu.location}
               </p>
+              {edu.extra && (
+                <ul className="list-disc ml-5 text-gray-400 text-sm mt-2 space-y-1">
+                  {edu.extra.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </motion.div>
           ))}
         </div>
