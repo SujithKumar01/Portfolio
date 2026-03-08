@@ -1,26 +1,30 @@
-
 "use client";
 import { useEffect, useRef } from "react";
 
-// Minimal white line cursor trail inspired by artemiilebedev.com
+// Minimal white line cursor trail
 export default function CursorBackground() {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
+
     const ctx = canvas.getContext("2d");
-    let prev = { x: null, y: null };
+    if (!ctx) return;
+
+    let prev: { x: number | null; y: number | null } = { x: null, y: null };
 
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
+
     resize();
     window.addEventListener("resize", resize);
 
-    function onMouseMove(e) {
-      // Clear previous line
+    function onMouseMove(e: MouseEvent) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       if (prev.x !== null && prev.y !== null) {
         ctx.save();
         ctx.beginPath();
@@ -34,17 +38,19 @@ export default function CursorBackground() {
         ctx.stroke();
         ctx.restore();
       }
+
       prev.x = e.clientX;
       prev.y = e.clientY;
     }
+
     window.addEventListener("mousemove", onMouseMove);
 
-    // On mouse leave, clear the line
     function onMouseLeave() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       prev.x = null;
       prev.y = null;
     }
+
     window.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
