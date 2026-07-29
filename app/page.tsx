@@ -1,25 +1,31 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Education from "@/components/Education";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Experience } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+import { DevOpsArchitecture } from "@/components/sections/DevOpsArchitecture";
+import { Education } from "@/components/sections/Education";
+import { ResumeCTA } from "@/components/sections/ResumeCTA";
+import { Contact } from "@/components/sections/Contact";
 
+/**
+ * Section order tells the story:
+ * data → machine learning → applications → cloud → deployment → observability.
+ * The background field in <CinematicBackground /> is keyed to these ids and
+ * morphs continuously between them.
+ */
 export default function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
       <About />
-      <Education />
       <Experience />
       <Projects />
       <Skills />
+      <DevOpsArchitecture />
+      <Education />
+      <ResumeCTA />
       <Contact />
-      <Footer />
     </>
   );
 }

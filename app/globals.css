@@ -1,48 +1,256 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   DESIGN TOKENS — "Modern Dark / Cinema"
+   Deep midnight-indigo canvas that travels through ocean, teal and violet
+   as you scroll. Layered glass, indigo→cyan→violet aurora.
+   ============================================================ */
+
+@theme {
+  /* Surfaces — deep midnight-indigo rather than black. The live page tints
+     this further per scene (see lib/scenes.ts `bg`); these are the static
+     fallbacks used by cards, the navbar and the preloader. */
+  --color-canvas: #0b1024;
+  --color-surface: #121a30;
+  --color-elevated: #18213c;
+  --color-line: #232e4d;
+
+  /* Text — contrast measured against the LIGHTEST scene background
+     (#18102c, the skills scene), so every scene clears WCAG AA:
+     ink 16.9:1, muted 7.1:1, faint 5.3:1 */
+  --color-ink: #f4f5f7;
+  --color-muted: #a3a9b8;
+  --color-faint: #828a99;
+
+  /* Accents */
+  --color-accent: #4f7dfb;
+  --color-accent-soft: #7fa3ff;
+  --color-cyan: #22d3ee;
+  --color-violet: #a78bfa;
+
+  /* Type — the `--font-*-src` vars come from next/font in layout.tsx.
+     They are deliberately named differently from the Tailwind theme keys;
+     `--font-mono: var(--font-mono)` would be a circular reference. */
+  --font-sans: var(--font-inter-src), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-serif-src), Georgia, serif;
+
+  /* Motion — Expo-out is the signature curve of this system */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================================
+   BASE
+   ============================================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: #fff;
+  }
+
+  /* Visible, on-brand focus ring — never removed */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a3557;
+    border-radius: 99px;
+    border: 3px solid var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #384673;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Gradient text used on major headings */
+@utility text-gradient {
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    color-mix(in oklab, #ffffff 62%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-body {
-  padding-top: 80px;
+@utility text-gradient-accent {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent-soft) 0%,
+    var(--color-cyan) 50%,
+    var(--color-violet) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-h1, h2, h3 {
-  letter-spacing: -0.02em;
+/* Frosted panel surface.
+   Deliberately a plain rgba() rather than color-mix(): Chrome stalls partway
+   when transitioning *from* transparent *to* a color-mix() value, which left
+   the scrolled navbar frozen at ~0.11 alpha. Pair with Tailwind's
+   `backdrop-blur-*` utilities at the call site — a backdrop-filter declared
+   inside @utility does not survive the build. */
+@utility glass {
+  background-color: rgb(16 23 44 / 0.74);
+  border: 1px solid rgb(255 255 255 / 0.09);
 }
 
-p {
-  line-height: 1.7;
+/* Mono eyebrow label */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-faint);
 }
 
-html,
-body {
-  background-color: #0b0f19; /* dark navy */
-  color: white;
+/* Fade a scrolling strip out at both ends */
+@utility mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 2rem)));
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5%, 4%, 0) scale(0.95);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-marquee {
+  animation: marquee-x var(--duration, 40s) linear infinite;
+}
+.animate-drift {
+  animation: drift var(--duration, 24s) ease-in-out infinite;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s var(--ease-expo) infinite;
+}
+
+/* ============================================================
+   REDUCED MOTION — everything decorative stands still
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
